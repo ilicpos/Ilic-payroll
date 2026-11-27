@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ilic — ระบบคำนวณค่าแรงพนักงานรายอาทิตย์</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="h-11 px-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 shadow-sm">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGIAAAAuCAYAAADTP8wZAAAFaElEQVR4nO2bWYgcVRSGv+l0MhkjIoqigho3UPBhJCGCKIkvOogho6NojMbBfSEaffBJ8EkQFFGMMbiOS3DBuBvii0HFNbhEQcQXN1yIIhniOMlkMuXDrUrXVJ/TXX9N9XQj/UPRXX+d+u/tOlXnnjr3dk8URXTRflTa3YEuArqO6BB0HdEhmIkjImH7y9H4UtSxsEbU2Frs57YWRR1xnmi/2eH7BY1/Hf5WrSu8LdrPCoo6Qv3xTxjcyaLGiw5/gqgzItrPCoo64hzR/j2Du17UeNzgloga4IfJtqKn4HvEELAA2AccCIzH/Lz4czLekvHhHUNjDDhA6avDrwR2AdWMbZVwo1WAqXjbDnwvtDlrKOqIMqA27Dnif4Fqc5M6LAUuI1yYCOiLv++lFuomCU9LLzBsaAyIbb7u8HcBR8TtTsZcBZgb9yfBBOGJuC3e3wwsBnYSnuI58fHk/DT2xZ9zqT3lyfdKymZO5rzkSUywDbgk06/9KPJE7KEWgvLAupNfA1YIGsuBtzJcH34m1awvq4DnxHPLwunAZ1myyGCtOMG7UIoToN4JAFeIGutS3zcCL4vnl4VPLVJ1xLmi/YOivYI1ov29mf3Ly+pIAZyfJVRH3CzaP2NwZ4oaHzr8qaLOz5n9o8Xzy0Td2Kw6Yrlo/53BXSdqPGpwp4kaXxncoKhRJt7PEkrWdLDY2J8Or8Z2K5bfIWpsNLibRI1R4HZCktBLyH5GCZlYv6j1d5ZQHKHG5OdFew/WgH+pqPGwwR0naqzArhAcguaIHyxSCU3qnfykwZ0hamwT7T2MZ/aPKaBhOQHgSlHnWYtUHHGS2OB2g7tK1LDqS4OixhcGd62osbvBsX5Ra51F5nXEiWJjOxx+pahj3T2rRQ0rRKpP9waHP0zUAWfszOuIG8TGnnJ4pcgH9SEF4AJRY8TgjhU1rDALeljySjW5B+thsUGr42rJ+gPR3kO27L2wgMY3Dr+BkD3tplbtTZCtXfUC93kN5HXEoTntElil5qtFjUcMTn0btgZ7NW39qcGxfyipepAnNC0SNc30DLhY1LFiu5q2WiHyIlHjadG+EPJUX0fQYuGdwN0GX8b8g6oxn1AtnonG4fgvp6UhzxNRxvvDYlHjFdHeQ9YJpxTQaLkTIJ8j1HrU7wanjg+PGdyQqPGuwanvDx+L9oXR7CKrqeK3Dj8s6mwxOHWQtV4GV4ka60X7wmg2RmwCLhT01mJnEe0YH8rQqDjnrCYsEUpCXzJNOkYtE90T92Ee8BJNqs7N0lfFCWCXrNXJJLMWUwIWFjjHc9x6wrXLXr/5BdoAyl/7ar0J3yhqWOODWhqxQps6D/Jmg2MLRK37m1pEUeRtZ0caPnd0VFgaW0WNIUNjXNQYcPoyIOpEjs60rdETodaXrMkXFb85/DJRZ5PBqWHDeqpAzwDrZuMsNHKEOj6MGJyadVljTHa9UBEsFe2nGhxT38wfyGPUaLBWF5/VTf9Rzvy0WtZ4weBuETUqwCeEMW+KULDbhV61BXg1j5F3seuWezSBt9JCXdFnvQxeI2o8ZHBniRoQFoLNGrzQpM6keRMnCr52+GWizkcGVzitnCFyL2LzHKHGdmv5olq1te5kFaMO701UtRpr8xq28j906pRmGfPTXuam/rGmDPwB/JrX2HKEGte9xbxqdmFBHavuaXCsBz8lbQWOV4y9WtMg4e1xjJAxjFNb6t5HWJJejfk3HO0lwFFMX87eQ1jCnl5Gv5ewMHenoXEkYYyYoHbTTKU+o9T+DkKmkweLgIOYvrS+mvpd3hL9xC7pz0TqvGQZ/i/Ajzn7sR/t/KNKFyl0/2fdIeg6okPQdUSH4D/Z5Xk0Cf1C+AAAAABJRU5ErkJggg==" alt="ilic logo" class="h-6 w-auto object-contain" />
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">คำนวณค่าแรงรายอาทิตย์</h1>
+            <span id="syncStatusBadge" class="hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-full">Local</span>
+          </div>
+          <p class="text-xs text-slate-500 truncate">ilic Workshop Payroll • เวอร์ชัน 6 (ซิงค์ข้ามเครื่อง)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnResetAll" type="button" class="px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
+          ล้างค่า
+        </button>
+        <button id="btnOpenAdmin" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>สำหรับ Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content (Employee View) -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column: Inputs -->
+      <div class="lg:col-span-8 space-y-5">
+        <!-- Employee & Week Start Date -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="empName" class="block text-xs font-semibold text-slate-600 mb-1">ชื่อพนักงาน</label>
+              <input id="empName" type="text" value="เป้ & หน่อย" placeholder="เช่น เป้ & หน่อย" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white" />
+            </div>
+            <div>
+              <label for="startDate" class="block text-xs font-semibold text-slate-600 mb-1">วันเริ่มต้นสัปดาห์ (ระบบนับ 7 วันอัตโนมัติ)</label>
+              <input id="startDate" type="date" value="2026-11-25" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. Daily 7-Day Main Jobs Grid -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">1. ตารางงานหลัก 3 ชุด (รายวัน 7 วัน)</h2>
+              <p class="text-xs text-slate-500">กดปุ่มในช่องเพื่อสลับ <span class="font-semibold text-slate-700">0 → 1 → 0.5</span> หรือพิมพ์ตัวเลขได้ตรงๆ</p>
+            </div>
+            <span id="weekRangeBadge" class="px-3 py-1 text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full self-start sm:self-auto">25 พ.ย. - 1 ธ.ค. 2026</span>
+          </div>
+
+          <div class="overflow-x-auto -mx-2 px-2">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[540px]">
+              <thead>
+                <tr id="mainDayHeaders" class="border-b border-slate-200 text-slate-500"></tr>
+              </thead>
+              <tbody id="mainGridBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Auto Daily Delivery -->
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-blue-950 text-sm flex items-center gap-1.5">
+                <span>ค่าส่งของรายวัน (อัตโนมัติ)</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold bg-blue-100 text-blue-700 rounded-full">ตามวันทำงาน</span>
+              </div>
+              <div id="deliveryFormulaText" class="text-xs text-blue-800 mt-0.5">รวม 0 วัน × 30 บาท/วัน</div>
+            </div>
+            <div id="subDelivery" class="font-bold text-blue-900 text-base shrink-0">0 ฿</div>
+          </div>
+        </section>
+
+        <!-- 2. Daily 7-Day Facebook Media Grid -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">2. งานสื่อ Facebook (รูปภาพ & วีดีโอ รายวัน)</h2>
+            <p class="text-xs text-slate-500">กรอกจำนวนรูป/คลิปในแต่ละวัน และติ๊กยืนยันว่า Post ลง Facebook เรียบร้อยแล้ว</p>
+          </div>
+
+          <div class="overflow-x-auto -mx-2 px-2">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[540px]">
+              <thead>
+                <tr id="mediaDayHeaders" class="border-b border-slate-200 text-slate-500"></tr>
+              </thead>
+              <tbody id="mediaGridBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <label class="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="chkPhotoFb" type="checkbox" checked class="w-4 h-4 rounded text-blue-600 border-slate-300 focus:ring-blue-500" />
+              <span>รูปภาพ Post FB เรียบร้อย</span>
+              <span id="warnPhotoFb" class="hidden text-amber-600 font-semibold">(ยังไม่ Post — 0 ฿)</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="chkVideoFb" type="checkbox" checked class="w-4 h-4 rounded text-blue-600 border-slate-300 focus:ring-blue-500" />
+              <span>วีดีโอ Post FB เรียบร้อย</span>
+              <span id="warnVideoFb" class="hidden text-amber-600 font-semibold">(ยังไม่ Post — 0 ฿)</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Outside Orders & Extra Pay -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">3. ออเดอร์นอก และเงินพิเศษ</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-slate-900 text-sm">ยอดขายออเดอร์นอก</span>
+                <span id="subComm" class="font-bold text-blue-600 text-sm">0 ฿</span>
+              </div>
+              <div class="relative">
+                <input id="outsideSales" type="number" min="0" step="1" value="0" class="w-full pr-8 pl-3 py-2 text-right text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">฿</span>
+              </div>
+              <div class="text-xs text-slate-500">คิดค่าคอม <span id="rateLabelComm" class="font-semibold text-blue-600">15</span>% ของยอดขาย</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-slate-900 text-sm">ค่าส่งออเดอร์นอก</span>
+                <span id="subOutsideShip" class="font-bold text-slate-900 text-sm">0 ฿</span>
+              </div>
+              <div class="relative">
+                <input id="outsideShipping" type="number" min="0" step="1" value="0" class="w-full pr-8 pl-3 py-2 text-right text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">฿</span>
+              </div>
+              <div class="text-xs text-slate-500">กรอกยอดค่าส่งบุ๊คนอกตามจริง</div>
+            </div>
+          </div>
+
+          <!-- Extra Pay -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="font-semibold text-slate-900 text-sm">เงินพิเศษ / ปรับยอด</div>
+                <div class="text-xs text-slate-500">ใส่เลขบวก (เพิ่ม) หรือเลขติดลบ (หัก) ได้</div>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-3">
+                <div class="relative">
+                  <input id="extraPay" type="number" step="1" value="0" class="w-32 pr-7 pl-3 py-2 text-right text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">฿</span>
+                </div>
+                <div id="subExtra" class="w-24 text-right font-bold text-slate-900 text-sm">0 ฿</div>
+              </div>
+            </div>
+            <input id="extraNote" type="text" placeholder="หมายเหตุเงินพิเศษ (ถ้ามี) เช่น เงินค้างสัปดาห์ก่อน" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Summary -->
+      <div class="lg:col-span-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm lg:sticky lg:top-24 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">สรุปยอดจ่ายรายอาทิตย์</h2>
+              <p id="summaryHeaderMeta" class="text-xs text-slate-500">เป้ & หน่อย • 25 พ.ย. - 1 ธ.ค. 2026</p>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full">พร้อมจ่าย</span>
+          </div>
+
+          <div id="summaryRows" class="space-y-2.5 text-sm"></div>
+
+          <div class="border-t border-slate-200 pt-4 flex items-baseline justify-between">
+            <span class="text-base font-bold text-slate-900">รวมสุทธิที่ต้องจ่าย</span>
+            <span id="grandTotal" class="text-3xl font-extrabold text-blue-600">0 ฿</span>
+          </div>
+
+          <div class="space-y-2">
+            <button id="btnSaveHistory" type="button" class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+              </svg>
+              <span>บันทึกงวดนี้ลงประวัติ</span>
+            </button>
+
+            <button id="btnCopySummary" type="button" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>คัดลอกสรุปยอดส่งให้พนักงาน</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin PIN Modal (1111) -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-xs w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">ยืนยันรหัสผ่าน Admin</h3>
+        <button id="btnClosePin" type="button" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-2">
+        <label for="adminPinInput" class="block text-xs font-medium text-slate-600">กรอกรหัส Admin 4 หลัก</label>
+        <input id="adminPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="••••" class="w-full px-3 py-2.5 text-center text-lg tracking-widest font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <p id="pinError" class="hidden text-xs font-semibold text-rose-600">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่</p>
+      </div>
+      <button id="btnVerifyPin" type="button" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition cursor-pointer">
+        เข้าสู่ระบบ Admin
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal (Monthly Summary + History + Settings + Google Sheets Sync) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-3xl w-full p-5 sm:p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">ระบบจัดการสำหรับ Admin</h3>
+          <p class="text-xs text-slate-500">ดูสรุปยอดรายเดือน ประวัติการจ่าย ปรับตัวแปร และซิงค์ Google Sheets</p>
+        </div>
+        <button id="btnCloseAdmin" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <button id="tabBtnReport" type="button" class="flex-1 py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer">
+          สรุปเดือน & ประวัติ
+        </button>
+        <button id="tabBtnSettings" type="button" class="flex-1 py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          ตั้งค่าตัวแปร
+        </button>
+        <button id="tabBtnSync" type="button" class="flex-1 py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          ซิงค์ Google Sheets
+        </button>
+      </div>
+
+      <!-- Tab 1: Monthly Summary & History -->
+      <div id="tabPanelReport" class="space-y-5">
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-900">สรุปยอดรายเดือน</h4>
+            <div class="flex items-center gap-2">
+              <select id="monthFilter" class="px-3 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="ALL">ทุกเดือน</option>
+              </select>
+              <button id="btnCopyMonthly" type="button" class="px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition cursor-pointer shrink-0">
+                คัดลอกสรุปเดือน
+              </button>
+            </div>
+          </div>
+
+          <div id="monthlySummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <div class="space-y-3 border-t border-slate-100 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-900">ประวัติการจ่ายรายสัปดาห์</h4>
+            <div class="flex items-center gap-2">
+              <button id="btnPullSync" type="button" class="px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition cursor-pointer">
+                ดึงจาก Sheets
+              </button>
+              <button id="btnExportCsv" type="button" class="px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>ส่งออก CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="historyList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Admin Rate Settings -->
+      <div id="tabPanelSettings" class="hidden space-y-4">
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center justify-between gap-3">
+            <label for="cfgBattery" class="text-slate-700 font-medium">แบต+สติกเกอร์ (บาท/วัน)</label>
+            <input id="cfgBattery" type="number" min="0" step="1" class="w-28 px-3 py-1.5 text-right border border-slate-300 rounded-lg font-semibold" />
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="cfgSolder" class="text-slate-700 font-medium">บัคกรี+สติกเกอร์ (บาท/วัน)</label>
+            <input id="cfgSolder" type="number" min="0" step="1" class="w-28 px-3 py-1.5 text-right border border-slate-300 rounded-lg font-semibold" />
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="cfgSticker" class="text-slate-700 font-medium">สติกเกอร์+อื่นๆ (บาท/วัน)</label>
+            <input id="cfgSticker" type="number" min="0" step="1" class="w-28 px-3 py-1.5 text-right border border-slate-300 rounded-lg font-semibold" />
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="cfgDelivery" class="text-slate-700 font-medium">ค่าส่งของรายวัน (บาท/วัน)</label>
+            <input id="cfgDelivery" type="number" min="0" step="1" class="w-28 px-3 py-1.5 text-right border border-slate-300 rounded-lg font-semibold" />
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="cfgPhoto" class="text-slate-700 font-medium">รูปภาพ Post FB (บาท/รูป)</label>
+            <input id="cfgPhoto" type="number" min="0" step="1" class="w-28 px-3 py-1.5 text-right border border-slate-300 rounded-lg font-semibold" />
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="cfgVideo" class="text-slate-700 font-medium">วีดีโอ Post FB (บาท/คลิป)</label>
+            <input id="cfgVideo" type="number" min="0" step="1" class="w-28 px-3 py-1.5 text-right border border-slate-300 rounded-lg font-semibold" />
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="cfgComm" class="text-slate-700 font-medium">คอมมิชชั่นออเดอร์นอก (%)</label>
+            <input id="cfgComm" type="number" min="0" max="100" step="0.5" class="w-28 px-3 py-1.5 text-right border border-slate-300 rounded-lg font-semibold" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <button id="btnResetDefaults" type="button" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">
+            คืนค่าเริ่มต้น
+          </button>
+          <button id="btnSaveAdmin" type="button" class="px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm cursor-pointer">
+            บันทึกการตั้งค่า
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Google Sheets Sync -->
+      <div id="tabPanelSync" class="hidden space-y-4">
+        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1.5">
+          <div class="font-bold text-sm">วิธีเชื่อมต่อ Google Sheets (ใช้ซิงค์ข้าม iOS / Android / คอม)</div>
+          <p>1. เปิดไฟล์ Google Sheets ของคุณ → เมนู <strong>ส่วนขยาย (Extensions) → Apps Script</strong></p>
+          <p>2. กดปุ่ม <strong>คัดลอกโค้ด Apps Script</strong> ด้านล่างไปวางทับโค้ดเดิม แล้วกด <strong>Deploy → New deployment → Web app</strong> (ตั้งค่า Who has access เป็น <strong>Anyone</strong>)</p>
+          <p>3. นำลิงก์ <code>https://script.google.com/macros/s/.../exec</code> มาวางด้านล่างแล้วกดบันทึก</p>
+        </div>
+
+        <div class="space-y-2">
+          <label for="sheetUrlInput" class="block text-xs font-semibold text-slate-700">Google Apps Script Web App URL</label>
+          <input id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white" />
+          <p id="syncStatusMsg" class="text-xs text-slate-500">สถานะ: ยังไม่ได้เชื่อมต่อ (บันทึกในเครื่องนี้เท่านั้น)</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <button id="btnCopyGasCode" type="button" class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">
+            คัดลอกโค้ด Apps Script
+          </button>
+          <button id="btnSaveSync" type="button" class="px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm cursor-pointer">
+            บันทึกลิงก์และทดสอบซิงค์
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const ADMIN_PIN = '1111';
+    const DEFAULT_RATES = {
+      battery: 450,
+      solder: 270,
+      sticker: 200,
+      delivery: 30,
+      photo: 10,
+      video: 20,
+      commPct: 15
+    };
+
+    const RATES_KEY = 'ilic_wage_rates_v1';
+    const HISTORY_KEY = 'ilic_wage_history_v1';
+    const SYNC_URL_KEY = 'ilic_sheet_sync_url_v1';
+    const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const TH_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+
+    const GAS_TEMPLATE = `function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('ilic_payroll_sync') || ss.insertSheet('ilic_payroll_sync');
+  var rows = sheet.getDataRange().getValues();
+  var history = [];
+  for (var i = 1; i < rows.length; i++) {
+    if (rows[i][0]) {
+      try { history.push(JSON.parse(rows[i][1])); } catch (err) {}
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, history: history }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('ilic_payroll_sync') || ss.insertSheet('ilic_payroll_sync');
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['id', 'json', 'emp', 'rangeText', 'total', 'updatedAt']);
+  }
+  var payload = JSON.parse(e.postData.contents);
+  if (payload.action === 'save' && payload.record) {
+    var rec = payload.record;
+    sheet.appendRow([rec.id, JSON.stringify(rec), rec.emp || '', rec.rangeText || '', rec.total || 0, new Date()]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    function loadRates() {
+      try {
+        const raw = localStorage.getItem(RATES_KEY);
+        if (raw) return { ...DEFAULT_RATES, ...JSON.parse(raw) };
+      } catch (e) {}
+      return { ...DEFAULT_RATES };
+    }
+
+    function saveRates(r) {
+      try { localStorage.setItem(RATES_KEY, JSON.stringify(r)); } catch (e) {}
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [];
+    }
+
+    function saveHistory(list) {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function loadSyncUrl() {
+      try { return localStorage.getItem(SYNC_URL_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function saveSyncUrl(url) {
+      try { localStorage.setItem(SYNC_URL_KEY, url); } catch (e) {}
+    }
+
+    let rates = loadRates();
+    let historyList = loadHistory();
+    let syncUrl = loadSyncUrl();
+
+    const state = {
+      battery: [0, 0, 0, 0, 0, 0, 0],
+      solder: [0, 0, 0, 0, 0, 0, 0],
+      sticker: [0, 0, 0, 0, 0, 0, 0],
+      photo: [0, 0, 0, 0, 0, 0, 0],
+      video: [0, 0, 0, 0, 0, 0, 0]
+    };
+
+    function num(id) {
+      const val = parseFloat(document.getElementById(id).value);
+      return Number.isFinite(val) ? val : 0;
+    }
+
+    function fmt(n) {
+      return Number(n).toLocaleString('th-TH', { maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function updateSyncBadge() {
+      const badge = document.getElementById('syncStatusBadge');
+      const msg = document.getElementById('syncStatusMsg');
+      if (syncUrl && syncUrl.startsWith('https://')) {
+        badge.textContent = 'Sheets Sync ✓';
+        badge.className = 'hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full';
+        if (msg) msg.textContent = 'สถานะ: เชื่อมต่อ Google Sheets แล้ว';
+      } else {
+        badge.textContent = 'Local';
+        badge.className = 'hidden sm:inline-flex px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-full';
+        if (msg) msg.textContent = 'สถานะ: ยังไม่ได้เชื่อมต่อ (บันทึกในเครื่องนี้เท่านั้น)';
+      }
+    }
+
+    async function pushRecordToSheet(record) {
+      if (!syncUrl || !syncUrl.startsWith('https://')) return false;
+      try {
+        const res = await fetch(syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'save', record })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function pullHistoryFromSheet(silent = false) {
+      if (!syncUrl || !syncUrl.startsWith('https://')) {
+        if (!silent) showToast('กรุณาตั้งค่าลิงก์ Google Sheets ในหน้า Admin ก่อน');
+        return false;
+      }
+      try {
+        const res = await fetch(syncUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && Array.isArray(data.history)) {
+          const map = new Map();
+          data.history.forEach(r => { if (r && r.id) map.set(r.id, r); });
+          historyList.forEach(r => { if (r && r.id && !map.has(r.id)) map.set(r.id, r); });
+          historyList = Array.from(map.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
+          saveHistory(historyList);
+          renderHistory();
+          if (!silent) showToast(`ดึงข้อมูลจาก Google Sheets สำเร็จ (${data.history.length} รายการ)`);
+          return true;
+        }
+        throw new Error('Invalid response');
+      } catch (err) {
+        if (!silent) showToast('เชื่อมต่อ Google Sheets ไม่สำเร็จ กรุณาตรวจสอบลิงก์และสิทธิ์ Web App');
+        return false;
+      }
+    }
+
+    function getMonthKey(startDate) {
+      if (!startDate || !startDate.includes('-')) return 'ไม่ระบุเดือน';
+      return startDate.slice(0, 7);
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || !ym.includes('-')) return ym;
+      const [y, m] = ym.split('-').map(Number);
+      return `${TH_MONTHS[(m || 1) - 1]} ${y}`;
+    }
+
+    function getSevenDays() {
+      const val = document.getElementById('startDate').value || '2026-11-25';
+      const [y, m, d] = val.split('-').map(Number);
+      const base = new Date(y, (m || 1) - 1, d || 1);
+      const list = [];
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(base);
+        dt.setDate(base.getDate() + i);
+        list.push({
+          dayNum: dt.getDate(),
+          monthStr: TH_MONTHS[dt.getMonth()],
+          weekdayStr: TH_DAYS[dt.getDay()],
+          year: dt.getFullYear()
+        });
+      }
+      return list;
+    }
+
+    function renderGridHeaders() {
+      const days = getSevenDays();
+      const first = days[0];
+      const last = days[6];
+      const rangeText = `${first.dayNum} ${first.monthStr} - ${last.dayNum} ${last.monthStr} ${last.year}`;
+      document.getElementById('weekRangeBadge').textContent = rangeText;
+
+      const dayCols = days.map(d => `
+        <th class="py-2 px-1 text-center font-semibold">
+          <div class="text-[11px] text-slate-400">${d.weekdayStr}</div>
+          <div class="text-slate-700">${d.dayNum} ${d.monthStr}</div>
+        </th>
+      `).join('');
+
+      document.getElementById('mainDayHeaders').innerHTML = `
+        <th class="py-2 pr-2 text-left font-semibold min-w-[140px]">รายการงาน</th>
+        ${dayCols}
+        <th class="py-2 pl-2 text-right font-semibold min-w-[70px]">รวม</th>
+      `;
+
+      document.getElementById('mediaDayHeaders').innerHTML = `
+        <th class="py-2 pr-2 text-left font-semibold min-w-[140px]">งานสื่อ FB</th>
+        ${dayCols}
+        <th class="py-2 pl-2 text-right font-semibold min-w-[70px]">รวม</th>
+      `;
+
+      return rangeText;
+    }
+
+    function renderMainGrid() {
+      const rows = [
+        { key: 'battery', title: 'แบต+สติกเกอร์', rate: rates.battery },
+        { key: 'solder', title: 'บัคกรี+สติกเกอร์', rate: rates.solder },
+        { key: 'sticker', title: 'สติกเกอร์+อื่นๆ', rate: rates.sticker }
+      ];
+
+      document.getElementById('mainGridBody').innerHTML = rows.map(r => {
+        const sum = state[r.key].reduce((a, b) => a + b, 0);
+        const cells = state[r.key].map((val, idx) => {
+          const activeClass = val === 1
+            ? 'bg-blue-600 text-white border-blue-600'
+            : val > 0
+              ? 'bg-amber-100 text-amber-800 border-amber-300'
+              : 'bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100';
+          return `
+            <td class="p-1 text-center">
+              <button type="button" data-row="${r.key}" data-idx="${idx}"
+                class="day-toggle w-11 h-9 rounded-lg border font-bold text-xs transition cursor-pointer ${activeClass}">
+                ${val}
+              </button>
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr>
+            <td class="py-2.5 pr-2">
+              <div class="font-semibold text-slate-900">${r.title}</div>
+              <div class="text-[11px] text-slate-500">${fmt(r.rate)} ฿/วัน</div>
+            </td>
+            ${cells}
+            <td class="py-2.5 pl-2 text-right font-bold text-slate-900">${fmt(sum)} วัน</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.day-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.row;
+          const idx = Number(btn.dataset.idx);
+          const cur = state[key][idx];
+          state[key][idx] = cur === 0 ? 1 : cur === 1 ? 0.5 : 0;
+          renderMainGrid();
+          calculate();
+        });
+      });
+    }
+
+    function renderMediaGrid() {
+      const rows = [
+        { key: 'photo', title: 'รูปภาพ (FB)', rate: rates.photo, unit: 'รูป' },
+        { key: 'video', title: 'วีดีโอ (FB)', rate: rates.video, unit: 'คลิป' }
+      ];
+
+      document.getElementById('mediaGridBody').innerHTML = rows.map(r => {
+        const sum = state[r.key].reduce((a, b) => a + b, 0);
+        const cells = state[r.key].map((val, idx) => `
+          <td class="p-1 text-center">
+            <input type="number" min="0" step="1" value="${val}" data-media="${r.key}" data-idx="${idx}"
+              class="media-input w-11 h-9 text-center rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none font-semibold text-xs" />
+          </td>
+        `).join('');
+
+        return `
+          <tr>
+            <td class="py-2.5 pr-2">
+              <div class="font-semibold text-slate-900">${r.title}</div>
+              <div class="text-[11px] text-slate-500">${fmt(r.rate)} ฿/${r.unit}</div>
+            </td>
+            ${cells}
+            <td id="mediaSum_${r.key}" class="py-2.5 pl-2 text-right font-bold text-slate-900">${fmt(sum)} ${r.unit}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.media-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const key = inp.dataset.media;
+          const idx = Number(inp.dataset.idx);
+          const v = Math.max(0, parseFloat(inp.value) || 0);
+          state[key][idx] = v;
+          const unit = key === 'photo' ? 'รูป' : 'คลิป';
+          const sum = state[key].reduce((a, b) => a + b, 0);
+          document.getElementById(`mediaSum_${key}`).textContent = `${fmt(sum)} ${unit}`;
+          calculate();
+        });
+      });
+    }
+
+    function calculate() {
+      const rangeText = renderGridHeaders();
+
+      const qBat = state.battery.reduce((a, b) => a + b, 0);
+      const qSol = state.solder.reduce((a, b) => a + b, 0);
+      const qStk = state.sticker.reduce((a, b) => a + b, 0);
+      const qPho = state.photo.reduce((a, b) => a + b, 0);
+      const qVid = state.video.reduce((a, b) => a + b, 0);
+
+      const fbPho = document.getElementById('chkPhotoFb').checked;
+      const fbVid = document.getElementById('chkVideoFb').checked;
+      const outSales = Math.max(0, num('outsideSales'));
+      const outShip = Math.max(0, num('outsideShipping'));
+      const extra = num('extraPay');
+
+      const payBat = qBat * rates.battery;
+      const paySol = qSol * rates.solder;
+      const payStk = qStk * rates.sticker;
+      const mainDays = qBat + qSol + qStk;
+      const payDeliv = mainDays * rates.delivery;
+
+      const payPho = fbPho ? qPho * rates.photo : 0;
+      const payVid = fbVid ? qVid * rates.video : 0;
+      const payComm = outSales * (rates.commPct / 100);
+
+      const total = payBat + paySol + payStk + payDeliv + payPho + payVid + payComm + outShip + extra;
+
+      document.getElementById('rateLabelComm').textContent = fmt(rates.commPct);
+      document.getElementById('subDelivery').textContent = `${fmt(payDeliv)} ฿`;
+      document.getElementById('deliveryFormulaText').textContent = `รวม ${fmt(mainDays)} วัน × ${fmt(rates.delivery)} บาท/วัน (จ่ายเมื่อมีการทำงานหลัก)`;
+      document.getElementById('subComm').textContent = `${fmt(payComm)} ฿`;
+      document.getElementById('subOutsideShip').textContent = `${fmt(outShip)} ฿`;
+      document.getElementById('subExtra').textContent = `${fmt(extra)} ฿`;
+
+      document.getElementById('warnPhotoFb').classList.toggle('hidden', !(qPho > 0 && !fbPho));
+      document.getElementById('warnVideoFb').classList.toggle('hidden', !(qVid > 0 && !fbVid));
+
+      const emp = document.getElementById('empName').value.trim();
+      document.getElementById('summaryHeaderMeta').textContent = `${emp || 'ไม่ระบุชื่อ'} • ${rangeText}`;
+
+      const note = document.getElementById('extraNote').value.trim();
+      const items = [
+        { label: `แบต+สติกเกอร์ (${fmt(qBat)} × ${fmt(rates.battery)})`, val: payBat },
+        { label: `บัคกรี+สติกเกอร์ (${fmt(qSol)} × ${fmt(rates.solder)})`, val: paySol },
+        { label: `สติกเกอร์+อื่นๆ (${fmt(qStk)} × ${fmt(rates.sticker)})`, val: payStk },
+        { label: `ค่าน้ำมันส่งของ (${fmt(mainDays)} วัน × ${fmt(rates.delivery)})`, val: payDeliv },
+        { label: `รูปภาพ Post FB (${fbPho ? fmt(qPho) : 0} × ${fmt(rates.photo)})`, val: payPho },
+        { label: `วีดีโอ Post FB (${fbVid ? fmt(qVid) : 0} × ${fmt(rates.video)})`, val: payVid },
+        { label: `ออเดอร์นอก (${fmt(rates.commPct)}%)`, val: payComm },
+        { label: `ค่าส่งออเดอร์นอก`, val: outShip },
+        { label: `เงินพิเศษ${note ? ' (' + note + ')' : ''}`, val: extra }
+      ];
+
+      document.getElementById('summaryRows').innerHTML = items.map(it => `
+        <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 last:border-b-0">
+          <span class="text-slate-600">${it.label}</span>
+          <span class="font-semibold ${it.val < 0 ? 'text-rose-600' : 'text-slate-900'} shrink-0">${fmt(it.val)} ฿</span>
+        </div>
+      `).join('');
+
+      document.getElementById('grandTotal').textContent = `${fmt(total)} ฿`;
+
+      return { emp, rangeText, items, total, qBat, qSol, qStk, mainDays, payDeliv, payPho, payVid, payComm, outSales, outShip, extra, note };
+    }
+
+    function copyText(text, okMsg = 'คัดลอกเรียบร้อยแล้ว!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg = 'คัดลอกเรียบร้อยแล้ว!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg);
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกได้');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function buildSummarySlip(emp, rangeText, items, total) {
+      return [
+        `📋 เงินอาทิตย์ของ ${rangeText} (ilic)`,
+        emp ? `พนักงาน: ${emp}` : null,
+        '----------------',
+        ...items.filter(i => i.val !== 0).map(i => `• ${i.label}: ${fmt(i.val)} บาท`),
+        '----------------',
+        `💰 รวมสุทธิ: ${fmt(total)} บาท`
+      ].filter(Boolean).join('\n');
+    }
+
+    function refreshMonthOptions() {
+      const sel = document.getElementById('monthFilter');
+      const prev = sel.value || 'ALL';
+      const months = Array.from(new Set(historyList.map(r => getMonthKey(r.startDate)))).sort().reverse();
+      sel.innerHTML = `<option value="ALL">ทุกเดือน (${historyList.length} งวด)</option>` +
+        months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
+      if (months.includes(prev)) sel.value = prev;
+      else sel.value = 'ALL';
+    }
+
+    function getMonthlyAgg() {
+      const selected = document.getElementById('monthFilter').value || 'ALL';
+      const filtered = selected === 'ALL' ? historyList : historyList.filter(r => getMonthKey(r.startDate) === selected);
+      const agg = filtered.reduce((acc, r) => {
+        acc.weeks += 1;
+        acc.bat += r.qBat || 0;
+        acc.sol += r.qSol || 0;
+        acc.stk += r.qStk || 0;
+        acc.comm += r.payComm || 0;
+        acc.ship += r.outShip || 0;
+        acc.extra += r.extra || 0;
+        acc.total += r.total || 0;
+        return acc;
+      }, { weeks: 0, bat: 0, sol: 0, stk: 0, comm: 0, ship: 0, extra: 0, total: 0 });
+      return { selected, filtered, agg };
+    }
+
+    function renderMonthlySummary() {
+      const { agg } = getMonthlyAgg();
+      const totalDays = agg.bat + agg.sol + agg.stk;
+
+      document.getElementById('monthlySummaryGrid').innerHTML = `
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+          <div class="text-xs font-medium text-blue-700">ยอดจ่ายรวม (${agg.weeks} งวด)</div>
+          <div class="text-lg sm:text-xl font-extrabold text-blue-900 mt-1">${fmt(agg.total)} ฿</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-medium text-slate-500">วันทำงานหลักรวม</div>
+          <div class="text-lg sm:text-xl font-bold text-slate-900 mt-1">${fmt(totalDays)} วัน</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">แบต ${fmt(agg.bat)} • บัคกรี ${fmt(agg.sol)} • สติกเกอร์ ${fmt(agg.stk)}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-medium text-slate-500">คอมฯ + ค่าส่งนอก</div>
+          <div class="text-lg sm:text-xl font-bold text-slate-900 mt-1">${fmt(agg.comm + agg.ship)} ฿</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">คอม ${fmt(agg.comm)} • ส่ง ${fmt(agg.ship)}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-medium text-slate-500">เงินพิเศษรวม</div>
+          <div class="text-lg sm:text-xl font-bold ${agg.extra < 0 ? 'text-rose-600' : 'text-slate-900'} mt-1">${fmt(agg.extra)} ฿</div>
+        </div>
+      `;
+    }
+
+    function renderHistory() {
+      refreshMonthOptions();
+      renderMonthlySummary();
+
+      const { filtered } = getMonthlyAgg();
+      const container = document.getElementById('historyList');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">ยังไม่มีประวัติที่บันทึกไว้ กดปุ่ม "บันทึกงวดนี้ลงประวัติ" เพื่อเก็บข้อมูลแต่ละสัปดาห์</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((rec) => {
+        const origIdx = historyList.findIndex(x => x.id === rec.id);
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-0.5">
+              <div class="font-semibold text-slate-900 text-sm">${rec.emp || 'ไม่ระบุชื่อ'} • ${rec.rangeText}</div>
+              <div class="text-xs text-slate-500">แบต ${fmt(rec.qBat)} วัน • บัคกรี ${fmt(rec.qSol)} วัน • สติกเกอร์ ${fmt(rec.qStk)} วัน • รวม ${fmt(rec.total)} บาท</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-hidx="${origIdx}" class="hist-load px-2.5 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg cursor-pointer">โหลด</button>
+              <button type="button" data-hidx="${origIdx}" class="hist-copy px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg cursor-pointer">คัดลอก</button>
+              <button type="button" data-hidx="${origIdx}" class="hist-del px-2.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer">ลบ</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.hist-load').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = historyList[Number(btn.dataset.hidx)];
+          if (!rec) return;
+          document.getElementById('empName').value = rec.emp || '';
+          document.getElementById('startDate').value = rec.startDate || '2026-11-25';
+          Object.keys(state).forEach(k => {
+            state[k] = Array.isArray(rec.state?.[k]) ? [...rec.state[k]] : [0,0,0,0,0,0,0];
+          });
+          document.getElementById('chkPhotoFb').checked = rec.fbPho !== false;
+          document.getElementById('chkVideoFb').checked = rec.fbVid !== false;
+          document.getElementById('outsideSales').value = rec.outSales || 0;
+          document.getElementById('outsideShipping').value = rec.outShip || 0;
+          document.getElementById('extraPay').value = rec.extra || 0;
+          document.getElementById('extraNote').value = rec.note || '';
+          renderMainGrid();
+          renderMediaGrid();
+          calculate();
+          adminModal.classList.add('hidden');
+          showToast('โหลดข้อมูลจากประวัติแล้ว');
+        });
+      });
+
+      container.querySelectorAll('.hist-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = historyList[Number(btn.dataset.hidx)];
+          if (!rec) return;
+          copyText(buildSummarySlip(rec.emp, rec.rangeText, rec.items || [], rec.total), 'คัดลอกสลิปแล้ว!');
+        });
+      });
+
+      container.querySelectorAll('.hist-del').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.hidx);
+          historyList.splice(idx, 1);
+          saveHistory(historyList);
+          renderHistory();
+          showToast('ลบรายการประวัติแล้ว');
+        });
+      });
+    }
+
+    // Input listeners
+    ['empName', 'startDate', 'chkPhotoFb', 'chkVideoFb', 'outsideSales', 'outsideShipping', 'extraPay', 'extraNote'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    });
+
+    document.getElementById('monthFilter').addEventListener('change', renderHistory);
+
+    document.getElementById('btnCopyMonthly').addEventListener('click', () => {
+      const { selected, agg } = getMonthlyAgg();
+      if (!agg.weeks) {
+        showToast('ยังไม่มีข้อมูลสำหรับสรุปรายเดือน');
+        return;
+      }
+      const label = selected === 'ALL' ? 'ทุกเดือน' : formatMonthLabel(selected);
+      const text = [
+        `📊 สรุปยอดรายเดือน (${label}) — ilic`,
+        `จำนวน: ${agg.weeks} งวด`,
+        `• แบต+สติกเกอร์: ${fmt(agg.bat)} วัน`,
+        `• บัคกรี+สติกเกอร์: ${fmt(agg.sol)} วัน`,
+        `• สติกเกอร์+อื่นๆ: ${fmt(agg.stk)} วัน`,
+        `• คอมมิชชั่น + ค่าส่งนอก: ${fmt(agg.comm + agg.ship)} บาท`,
+        `• เงินพิเศษ: ${fmt(agg.extra)} บาท`,
+        '----------------',
+        `💰 ยอดจ่ายรวมสุทธิ: ${fmt(agg.total)} บาท`
+      ].join('\n');
+      copyText(text, 'คัดลอกสรุปยอดรายเดือนแล้ว!');
+    });
+
+    // Reset all
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      Object.keys(state).forEach(k => state[k] = [0, 0, 0, 0, 0, 0, 0]);
+      ['outsideSales', 'outsideShipping', 'extraPay'].forEach(id => document.getElementById(id).value = 0);
+      document.getElementById('extraNote').value = '';
+      document.getElementById('chkPhotoFb').checked = true;
+      document.getElementById('chkVideoFb').checked = true;
+      renderMainGrid();
+      renderMediaGrid();
+      calculate();
+      showToast('ล้างข้อมูลเรียบร้อยแล้ว');
+    });
+
+    // Save to history (+ Google Sheets sync if configured)
+    document.getElementById('btnSaveHistory').addEventListener('click', async () => {
+      const calc = calculate();
+      const record = {
+        id: Date.now(),
+        emp: calc.emp,
+        startDate: document.getElementById('startDate').value,
+        rangeText: calc.rangeText,
+        state: JSON.parse(JSON.stringify(state)),
+        fbPho: document.getElementById('chkPhotoFb').checked,
+        fbVid: document.getElementById('chkVideoFb').checked,
+        outSales: calc.outSales,
+        outShip: calc.outShip,
+        payComm: calc.payComm,
+        extra: calc.extra,
+        note: calc.note,
+        qBat: calc.qBat,
+        qSol: calc.qSol,
+        qStk: calc.qStk,
+        items: calc.items,
+        total: calc.total
+      };
+      historyList.unshift(record);
+      saveHistory(historyList);
+      renderHistory();
+
+      if (syncUrl && syncUrl.startsWith('https://')) {
+        showToast('กำลังบันทึกและซิงค์ขึ้น Google Sheets...');
+        const ok = await pushRecordToSheet(record);
+        showToast(ok ? 'บันทึกและซิงค์ขึ้น Google Sheets แล้ว ✓' : 'บันทึกในเครื่องแล้ว (ซิงค์ Google Sheets ไม่สำเร็จ)');
+      } else {
+        showToast('บันทึกงวดนี้ลงประวัติแล้ว (ดูได้ในหน้า Admin)');
+      }
+    });
+
+    // Copy summary
+    document.getElementById('btnCopySummary').addEventListener('click', () => {
+      const { emp, rangeText, items, total } = calculate();
+      copyText(buildSummarySlip(emp, rangeText, items, total), 'คัดลอกสรุปยอดแล้ว!');
+    });
+
+    // Export CSV
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      if (!historyList.length) {
+        showToast('ยังไม่มีประวัติสำหรับส่งออก');
+        return;
+      }
+      const header = ['พนักงาน', 'รอบสัปดาห์', 'แบต(วัน)', 'บัคกรี(วัน)', 'สติกเกอร์(วัน)', 'ยอดขายนอก', 'ค่าส่งนอก', 'เงินพิเศษ', 'รวมสุทธิ(บาท)'];
+      const rows = historyList.map(r => [
+        `"${(r.emp || '').replace(/"/g, '""')}"`,
+        `"${(r.rangeText || '').replace(/"/g, '""')}"`,
+        r.qBat, r.qSol, r.qStk, r.outSales, r.outShip, r.extra, r.total
+      ].join(','));
+      const csvContent = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ilic_payroll_history.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว');
+    });
+
+    // Admin Tabs
+    function switchAdminTab(tab) {
+      const activeCls = 'flex-1 py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer';
+      const idleCls = 'flex-1 py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+
+      document.getElementById('tabPanelReport').classList.toggle('hidden', tab !== 'report');
+      document.getElementById('tabPanelSettings').classList.toggle('hidden', tab !== 'settings');
+      document.getElementById('tabPanelSync').classList.toggle('hidden', tab !== 'sync');
+
+      document.getElementById('tabBtnReport').className = tab === 'report' ? activeCls : idleCls;
+      document.getElementById('tabBtnSettings').className = tab === 'settings' ? activeCls : idleCls;
+      document.getElementById('tabBtnSync').className = tab === 'sync' ? activeCls : idleCls;
+    }
+
+    document.getElementById('tabBtnReport').addEventListener('click', () => switchAdminTab('report'));
+    document.getElementById('tabBtnSettings').addEventListener('click', () => switchAdminTab('settings'));
+    document.getElementById('tabBtnSync').addEventListener('click', () => switchAdminTab('sync'));
+
+    // Sync controls
+    document.getElementById('btnPullSync').addEventListener('click', () => pullHistoryFromSheet(false));
+    document.getElementById('btnCopyGasCode').addEventListener('click', () => copyText(GAS_TEMPLATE, 'คัดลอกโค้ด Apps Script แล้ว!'));
+    document.getElementById('btnSaveSync').addEventListener('click', async () => {
+      const val = document.getElementById('sheetUrlInput').value.trim();
+      if (val && !val.startsWith('https://')) {
+        showToast('กรุณาใส่ลิงก์ที่ขึ้นต้นด้วย https://');
+        return;
+      }
+      syncUrl = val;
+      saveSyncUrl(syncUrl);
+      updateSyncBadge();
+      if (syncUrl) {
+        await pullHistoryFromSheet(false);
+      } else {
+        showToast('ยกเลิกการเชื่อมต่อ Google Sheets แล้ว');
+      }
+    });
+
+    // Admin PIN + Dashboard Modal
+    const pinModal = document.getElementById('pinModal');
+    const adminModal = document.getElementById('adminModal');
+    const pinInput = document.getElementById('adminPinInput');
+    const pinError = document.getElementById('pinError');
+
+    function openAdmin() {
+      document.getElementById('cfgBattery').value = rates.battery;
+      document.getElementById('cfgSolder').value = rates.solder;
+      document.getElementById('cfgSticker').value = rates.sticker;
+      document.getElementById('cfgDelivery').value = rates.delivery;
+      document.getElementById('cfgPhoto').value = rates.photo;
+      document.getElementById('cfgVideo').value = rates.video;
+      document.getElementById('cfgComm').value = rates.commPct;
+      document.getElementById('sheetUrlInput').value = syncUrl;
+      updateSyncBadge();
+      renderHistory();
+      switchAdminTab('report');
+      adminModal.classList.remove('hidden');
+      if (syncUrl && syncUrl.startsWith('https://')) {
+        pullHistoryFromSheet(true);
+      }
+    }
+
+    function verifyPin() {
+      if (pinInput.value.trim() === ADMIN_PIN) {
+        pinModal.classList.add('hidden');
+        pinError.classList.add('hidden');
+        pinInput.value = '';
+        openAdmin();
+      } else {
+        pinError.classList.remove('hidden');
+        pinInput.focus();
+        pinInput.select();
+      }
+    }
+
+    document.getElementById('btnOpenAdmin').addEventListener('click', () => {
+      pinInput.value = '';
+      pinError.classList.add('hidden');
+      pinModal.classList.remove('hidden');
+      setTimeout(() => pinInput.focus(), 50);
+    });
+
+    document.getElementById('btnClosePin').addEventListener('click', () => pinModal.classList.add('hidden'));
+    pinModal.addEventListener('click', (e) => { if (e.target === pinModal) pinModal.classList.add('hidden'); });
+    document.getElementById('btnVerifyPin').addEventListener('click', verifyPin);
+    pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') verifyPin(); });
+
+    document.getElementById('btnCloseAdmin').addEventListener('click', () => adminModal.classList.add('hidden'));
+    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.add('hidden'); });
+
+    document.getElementById('btnSaveAdmin').addEventListener('click', () => {
+      rates = {
+        battery: Math.max(0, num('cfgBattery')),
+        solder: Math.max(0, num('cfgSolder')),
+        sticker: Math.max(0, num('cfgSticker')),
+        delivery: Math.max(0, num('cfgDelivery')),
+        photo: Math.max(0, num('cfgPhoto')),
+        video: Math.max(0, num('cfgVideo')),
+        commPct: Math.max(0, num('cfgComm'))
+      };
+      saveRates(rates);
+      renderMainGrid();
+      renderMediaGrid();
+      calculate();
+      adminModal.classList.add('hidden');
+      showToast('บันทึกการตั้งค่า Admin แล้ว');
+    });
+
+    document.getElementById('btnResetDefaults').addEventListener('click', () => {
+      rates = { ...DEFAULT_RATES };
+      saveRates(rates);
+      document.getElementById('cfgBattery').value = rates.battery;
+      document.getElementById('cfgSolder').value = rates.solder;
+      document.getElementById('cfgSticker').value = rates.sticker;
+      document.getElementById('cfgDelivery').value = rates.delivery;
+      document.getElementById('cfgPhoto').value = rates.photo;
+      document.getElementById('cfgVideo').value = rates.video;
+      document.getElementById('cfgComm').value = rates.commPct;
+      renderMainGrid();
+      renderMediaGrid();
+      calculate();
+      showToast('คืนค่าเริ่มต้นเรียบร้อยแล้ว');
+    });
+
+    // Initial render
+    updateSyncBadge();
+    renderMainGrid();
+    renderMediaGrid();
+    calculate();
+    renderHistory();
+  </script>
+</body>
+</html>

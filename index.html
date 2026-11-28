@@ -399,6 +399,7 @@
 
     const RATES_KEY = 'ilic_wage_rates_v1';
     const HISTORY_KEY = 'ilic_wage_history_v1';
+    const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyr42-_kD7RbczyGuI01atajTLT6nDIhSdJVcTHowscqak4-N7z51Ru2MzDPsNr1fdl/exec';
     const SYNC_URL_KEY = 'ilic_sheet_sync_url_v1';
     const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const TH_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
@@ -457,7 +458,7 @@ function doPost(e) {
     }
 
     function loadSyncUrl() {
-      try { return localStorage.getItem(SYNC_URL_KEY) || ''; } catch (e) { return ''; }
+      try { return localStorage.getItem(SYNC_URL_KEY) || DEFAULT_SYNC_URL; } catch (e) { return DEFAULT_SYNC_URL; }
     }
 
     function saveSyncUrl(url) {
